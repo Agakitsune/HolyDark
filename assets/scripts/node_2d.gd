@@ -1,7 +1,7 @@
 @tool
 extends Node2D
 
-var ball = preload("res://light_ball.tscn")
+var ball = preload("uid://br3jc58tdx5ou")
 
 @onready var path_follow_2d: PathFollow2D = $Path2D/PathFollow2D
 
