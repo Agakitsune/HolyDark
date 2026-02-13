@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://br3jc58tdx5ou"]
+
+[ext_resource type="Texture2D" uid="uid://byd2dpji74ga4" path="res://assets/textures/Experience_Orb_Value_-32768-2.png" id="1_hgppy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hgppy"]
+size = Vector2(7, 7)
+
+[sub_resource type="Gradient" id="Gradient_6l8ub"]
+offsets = PackedFloat32Array(0, 0.3, 0.35, 0.6)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rvv0a"]
+gradient = SubResource("Gradient_6l8ub")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=622050158]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=293260529]
+shape = SubResource("RectangleShape2D_hgppy")
+
+[node name="LightBall" type="Node2D" parent="." unique_id=936528538]
+texture_filter = 1
+
+[node name="PointLight2D" type="PointLight2D" parent="LightBall" unique_id=737973707]
+color = Color(0, 1, 0.5019608, 1)
+texture = SubResource("GradientTexture2D_rvv0a")
+
+[node name="Sprite2D" type="Sprite2D" parent="LightBall" unique_id=1178558965]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_hgppy")

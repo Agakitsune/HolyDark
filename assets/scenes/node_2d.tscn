@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://ltcsdp05pjk0"]
+
+[ext_resource type="Script" uid="uid://dkna0hs8gcn6s" path="res://assets/scripts/node_2d.gd" id="1_3h4wf"]
+[ext_resource type="Shader" uid="uid://dq5boen7vckve" path="res://assets/shaders/pixel.gdshader" id="2_0afmk"]
+[ext_resource type="Texture2D" uid="uid://5t55pneeqe7c" path="res://assets/textures/Mud_(texture)_JE1_BE1.webp" id="3_w2ban"]
+[ext_resource type="Texture2D" uid="uid://cac23dwdjehvq" path="res://assets/textures/BlockSprite_smooth-stone.png" id="4_rctjy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0hol4"]
+shader = ExtResource("2_0afmk")
+shader_parameter/pixel_size = 4.0
+
+[sub_resource type="Gradient" id="Gradient_0e48y"]
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0, 0.20481928, 0.25, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_epypp"]
+gradient = SubResource("Gradient_0e48y")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Curve2D" id="Curve2D_epypp"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 110, 10, 0, 0, 0, 0, 80, 10, 0, 0, 0, 0, 80, 150, 0, 0, 0, 0, 110, 150, 0, 0, 0, 0, 110, 10)
+}
+point_count = 5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epypp"]
+size = Vector2(160, 20)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_q6r6c"]
+polygon = PackedVector2Array(-6, -6, -6, 6, 6, 6, 6, -6)
+
+[node name="Node2D" type="Node2D" unique_id=1059785155]
+texture_filter = 1
+script = ExtResource("1_3h4wf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=985324339]
+material = SubResource("ShaderMaterial_0hol4")
+position = Vector2(80, 80)
+texture = ExtResource("3_w2ban")
+
+[node name="PointLight2D3" type="PointLight2D" parent="." unique_id=947446555]
+position = Vector2(100, 32)
+rotation = 3.1415925
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_epypp")
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=1548317219]
+visible = false
+position = Vector2(-341, 105)
+energy = 1.59
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_epypp")
+texture_scale = 50.0
+
+[node name="Path2D" type="Path2D" parent="." unique_id=405192894]
+curve = SubResource("Curve2D_epypp")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=363237937]
+position = Vector2(80, 61.214012)
+progress = 81.21401
+rotates = false
+cubic_interp = false
+
+[node name="PointLight2D" type="PointLight2D" parent="Path2D/PathFollow2D" unique_id=1653825097]
+visible = false
+position = Vector2(1, 0.43185425)
+rotation = 3.1415925
+energy = 2.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_epypp")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2011188467]
+color = Color(0, 0, 0, 1)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1597116363]
+position = Vector2(96, 170)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=368910732]
+position = Vector2(-16, 0)
+shape = SubResource("RectangleShape2D_epypp")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1476612418]
+
+[node name="BlockSpriteSmoothStone" type="Sprite2D" parent="." unique_id=324628727]
+position = Vector2(92, 40)
+texture = ExtResource("4_rctjy")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="BlockSpriteSmoothStone" unique_id=1921637041]
+occluder = SubResource("OccluderPolygon2D_q6r6c")
+
+[node name="BlockSpriteSmoothStone2" type="Sprite2D" parent="." unique_id=1391151046]
+position = Vector2(54, 62)
+texture = ExtResource("4_rctjy")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="BlockSpriteSmoothStone2" unique_id=18960182]
+occluder = SubResource("OccluderPolygon2D_q6r6c")
+
+[node name="BlockSpriteSmoothStone3" type="Sprite2D" parent="." unique_id=290744326]
+position = Vector2(96, 70)
+texture = ExtResource("4_rctjy")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="BlockSpriteSmoothStone3" unique_id=426188749]
+occluder = SubResource("OccluderPolygon2D_q6r6c")
