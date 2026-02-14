@@ -1,8 +1,9 @@
 extends CharacterBody2D
 
-
 const SPEED = 50.0
 const JUMP_VELOCITY = -200.0
+
+var light_ball_scene := preload("uid://br3jc58tdx5ou")
 
 @onready var camera_2d: Camera2D = $Camera2D
 
@@ -24,6 +25,21 @@ func _input(event: InputEvent) -> void:
 			#tile_map_layer_2.set_cells_terrain_connect([coord], 0, 0);
 			tile_map_layer.set_cell(coord)
 			tile_map_layer.set_cells_terrain_connect([coord], 0, -1);
+		
+		return
+	
+	if event.is_action("throw"):
+		if event.is_pressed():
+			var mouse := get_global_mouse_position()
+			var dir := global_position.direction_to(mouse).normalized()
+			
+			var ball : RigidBody2D = light_ball_scene.instantiate()
+			
+			ball.apply_impulse(dir * 250.0)
+			ball.apply_torque_impulse(250.0)
+			ball.position = global_position + dir * 10.0
+			
+			get_parent().add_child(ball)
 
 
 func _physics_process(delta: float) -> void:
