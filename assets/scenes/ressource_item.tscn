@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bagvo1uvn0fbd"]
+
+[ext_resource type="Script" uid="uid://brgwxof2jnmtq" path="res://assets/scripts/ressource_item.gd" id="1_lgsfl"]
+
+[node name="RessourceItem" type="Control" unique_id=1604935360]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -361.0
+offset_bottom = -188.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+script = ExtResource("1_lgsfl")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=178427811]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(0.5, 0.5)
+
+[node name="Label" type="Label" parent="." unique_id=1016240373]
+layout_mode = 0
+offset_left = 15.0
+offset_right = 38.0
+offset_bottom = 7.0
+theme_override_font_sizes/font_size = 4
+vertical_alignment = 1

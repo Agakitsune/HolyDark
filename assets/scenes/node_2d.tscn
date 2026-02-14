@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dkna0hs8gcn6s" path="res://assets/scripts/node_2d.gd" id="1_3h4wf"]
 [ext_resource type="Shader" uid="uid://dq5boen7vckve" path="res://assets/shaders/pixel.gdshader" id="2_0afmk"]
-[ext_resource type="Texture2D" uid="uid://5t55pneeqe7c" path="res://assets/textures/Mud_(texture)_JE1_BE1.webp" id="3_w2ban"]
-[ext_resource type="Texture2D" uid="uid://cac23dwdjehvq" path="res://assets/textures/BlockSprite_smooth-stone.png" id="4_rctjy"]
+[ext_resource type="PackedScene" uid="uid://dg8shvq8qbvn2" path="res://assets/scenes/ressource_panel.tscn" id="2_w2ban"]
+[ext_resource type="Texture2D" uid="uid://ce4ng275khj7l" path="res://assets/textures/Mud_(texture)_JE1_BE1.webp" id="3_w2ban"]
+[ext_resource type="Texture2D" uid="uid://qbaurwbtftkw" path="res://assets/textures/BlockSprite_smooth-stone.png" id="4_rctjy"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0hol4"]
 shader = ExtResource("2_0afmk")
@@ -60,8 +61,8 @@ texture_scale = 50.0
 curve = SubResource("Curve2D_epypp")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=363237937]
-position = Vector2(80, 61.214012)
-progress = 81.21401
+position = Vector2(110, 43.372467)
+progress = 306.62753
 rotates = false
 cubic_interp = false
 
@@ -105,3 +106,7 @@ texture = ExtResource("4_rctjy")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="BlockSpriteSmoothStone3" unique_id=426188749]
 occluder = SubResource("OccluderPolygon2D_q6r6c")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1319971930]
+
+[node name="RessourcePanel" parent="CanvasLayer" unique_id=1842535547 instance=ExtResource("2_w2ban")]
