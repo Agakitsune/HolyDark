@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://w8msh4ydwnk7"]
 
 [ext_resource type="Script" uid="uid://wycrslj2s1m6" path="res://assets/scripts/base.gd" id="1_p21xv"]
-[ext_resource type="Texture2D" uid="uid://c63037ueltpa5" path="res://assets/textures/tileset/base.png" id="1_v7olq"]
-[ext_resource type="Texture2D" uid="uid://dttrkl0gemfnr" path="res://assets/textures/tileset/coal_ore.png" id="2_aukyw"]
+[ext_resource type="Texture2D" uid="uid://1fiva3pmxin2" path="res://assets/textures/tileset/base.png" id="1_v7olq"]
+[ext_resource type="Texture2D" uid="uid://6nya8agy5mtk" path="res://assets/textures/tileset/coal_ore.png" id="2_aukyw"]
 [ext_resource type="Script" uid="uid://dcgptqj1nf27w" path="res://assets/scripts/character_body_2d.gd" id="2_eva0x"]
 [ext_resource type="Shader" uid="uid://b828arc5hi5mb" path="res://assets/shaders/base.gdshader" id="2_p28tk"]
 [ext_resource type="Texture2D" uid="uid://1sqxl0yt1bss" path="res://assets/textures/hugh.png" id="4_aukyw"]
