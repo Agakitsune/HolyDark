@@ -1,9 +1,39 @@
 extends CharacterBody2D
 
-const SPEED = 65.0
-const JUMP_VELOCITY = -200.0
+const MaxFall := 160.0;
+const Gravity := 900.0;
+const HalfGravThreshold := 40.0;
+
+const FastMaxFall := 240.0;
+const FastMaxAccel := 300.0;
+
+const MaxRun := 90.0;
+const RunAccel := 1000.0;
+const RunReduce := 400.0;
+const AirMult := .65;
+
+const JumpGraceTime := 0.1;
+const JumpSpeed := -105;
+const JumpHBoost := 40;
+const VarJumpTime := .2;
+
+const LightGradientDuck := 0.3
+const LightGradient := 0.5
 
 @onready var sprite_2d: AnimatedSprite2D = $Sprite2D
+@onready var point_light_2d: PointLight2D = $PointLight2D
+
+var jump_speed := 0.0
+
+var jump_grace_time := 0.0
+var jump_timer := 0.0
+
+var ducking := false
+var jump_fast := false
+
+var max_fall := MaxFall
+
+var light_gradient := 0.5
 
 func _input(event: InputEvent) -> void:
 	if event.is_action("mine"):
@@ -35,46 +65,136 @@ func _input(event: InputEvent) -> void:
 			#get_parent().add_child(ball)
 
 
-func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		if velocity.y < 200.0:
-			velocity += get_gravity() * delta * 0.75
-		else:
-			velocity.y = 200.0
-
-	# Handle jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-		if sprite_2d.animation.ends_with("slow") or (sprite_2d.animation == "idle"):
-			sprite_2d.play("jump_slow")
-		else:
-			sprite_2d.play("jump_fast")
-		move_and_slide()
-		return
+func _sprite_update(input: Vector2, delta: float) -> void:
+	sprite_2d.scale.x = move_toward(sprite_2d.scale.x, 1, 1.75 * delta)
+	sprite_2d.scale.y = move_toward(sprite_2d.scale.y, 1, 1.75 * delta)
 	
-	if (not is_on_floor()) and velocity.y > -10:
-		if not sprite_2d.animation.begins_with("peak"):
-			if sprite_2d.animation.ends_with("slow"):
-				sprite_2d.play("peak_slow")
-			else:
-				sprite_2d.play("peak_fast")
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("left", "right")
-	
-	if direction:
-		sprite_2d.flip_h = direction < 0
-		velocity.x = direction * SPEED
-		if is_on_floor() and not sprite_2d.animation.begins_with("run"):
-			sprite_2d.play("run_slow")
+	if sprite_2d.flip_h:
+		sprite_2d.flip_h = velocity.x <= 0
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		if is_on_floor() and sprite_2d.animation != "idle":
+		sprite_2d.flip_h = velocity.x < 0
+	
+	if ducking:
+		sprite_2d.play("duck")
+	elif is_on_floor():
+		jump_fast = true
+		if absf(velocity.x) <= RunAccel / 40.0 and input.x == 0:
 			sprite_2d.play("idle")
+		elif absf(velocity.x) < MaxRun * 0.5:
+			sprite_2d.play("run_slow")
+		else:
+			sprite_2d.play("run_fast")
+	elif velocity.y < -10:
+		if jump_fast or absf(velocity.x) > MaxRun:
+			jump_fast = true
+			sprite_2d.play("jump_fast")
+		else:
+			sprite_2d.play("jump_slow")
+	elif sprite_2d.animation.begins_with("jump") or sprite_2d.animation.begins_with("run"):
+		if jump_fast:
+			sprite_2d.play("peak_fast")
+		else:
+			sprite_2d.play("peak_slow")
+	else:
+		if jump_fast or velocity.y >= MaxFall:
+			pass
+		else:
+			sprite_2d.play("fall")
+
+
+func _physics_process(delta: float) -> void:
+	var input := Input.get_vector("left", "right", "up", "down")
+	
+	_sprite_update(input, delta)
+	
+	var tex := (point_light_2d.texture as GradientTexture2D)
+	tex.gradient.set_offset(1, light_gradient + sin(Time.get_ticks_msec() * delta * 0.1) * 0.01)
+	
+	if jump_timer > 0:
+		jump_timer -= delta
+	
+	if is_on_floor():
+		jump_grace_time = JumpGraceTime
+	elif jump_grace_time > 0.0:
+		jump_grace_time -= delta
+	
+	if ducking:
+		if input.y != 1.0 and velocity.y >= 0.0:
+			ducking = false
+			sprite_2d.scale = Vector2(0.8, 1.2)
+	elif is_on_floor() and input.y == 1.0 and velocity.y >= 0.0:
+		ducking = true
+		sprite_2d.scale = Vector2(1.4, 0.6)
+	
+	if ducking:
+		point_light_2d.position.y = -3
+		light_gradient = move_toward(light_gradient, LightGradientDuck,  1.75 * delta)
+	else:
+		point_light_2d.position.y = -6
+		light_gradient = move_toward(light_gradient, LightGradient,  1.75 * delta)
+	
+	# Run
+	if false:
+		pass
+	else:
+		var mult := 1.0 if is_on_floor() else AirMult
+		var max := MaxRun
+		
+		if abs(velocity.x) > max and sign(velocity.x) == input.x:
+			velocity.x = move_toward(velocity.x, max * input.x, RunReduce * mult * delta)
+		else:
+			velocity.x = move_toward(velocity.x, max * input.x, RunAccel * mult * delta)
+	
+	# Vertical
+	var mf := MaxFall
+	var fmf := FastMaxFall
+	
+	#var maxFall := MaxFall
+	
+	if input.y == 1.0 and velocity.y >= mf:
+		max_fall = move_toward(max_fall, fmf, FastMaxAccel * delta)
+		
+		var half := mf + (fmf - mf) * 0.5
+		if velocity.y >= half:
+			var sprite_lerp := minf(1.0, (velocity.y - half) / (fmf - half))
+			sprite_2d.scale.x = lerp(1.0, 0.5, sprite_lerp)
+			sprite_2d.scale.y = lerp(1.0, 1.5, sprite_lerp)
+	
+	else:
+		max_fall = move_toward(max_fall, mf, FastMaxAccel * delta)
+	
+	if not is_on_floor():
+		var max := max_fall
+		var check: bool = abs(velocity.y) < HalfGravThreshold and Input.is_action_pressed("jump")
+		var mult := 0.5 if check else 1.0
+		
+		velocity.y = move_toward(velocity.y, max, Gravity * mult * delta)
+	
+	# Variable jumping
+	if jump_timer > 0:
+		if Input.is_action_pressed("jump"):
+			velocity.y = min(velocity.y, jump_speed)
+		else:
+			jump_timer = 0
+	
+	# Jumping
+	if Input.is_action_pressed("jump"):
+		if jump_grace_time:
+			jump(input)
 
 	move_and_slide()
+
+
+func jump(input: Vector2):
+	jump_grace_time = 0
+	jump_timer = VarJumpTime
+	
+	velocity.x += input.x
+	velocity.y = JumpSpeed
+	
+	jump_speed = velocity.y
+	
+	sprite_2d.scale = Vector2(0.6, 1.4)
 
 
 func _on_sprite_2d_animation_finished() -> void:
