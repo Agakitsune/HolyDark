@@ -2,7 +2,7 @@ extends Node2D
 
 @onready var cursor: Sprite2D = %Cursor
 @onready var tile_map_layer: TileMapLayer = %TileMapLayer
-@onready var character_body_2d: CharacterBody2D = %CharacterBody2D
+@onready var character_body_2d: CharacterBody2D = $Character
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

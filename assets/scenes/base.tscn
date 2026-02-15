@@ -1,15 +1,20 @@
 [gd_scene format=4 uid="uid://w8msh4ydwnk7"]
 
 [ext_resource type="Script" uid="uid://wycrslj2s1m6" path="res://assets/scripts/base.gd" id="1_p21xv"]
+<<<<<<< Updated upstream
 [ext_resource type="Texture2D" uid="uid://1fiva3pmxin2" path="res://assets/textures/tileset/base.png" id="1_v7olq"]
 [ext_resource type="TileSet" uid="uid://bd5qrjef05vd0" path="res://assets/tilesets/template.tres" id="2_2lg5y"]
 [ext_resource type="Texture2D" uid="uid://6nya8agy5mtk" path="res://assets/textures/tileset/coal_ore.png" id="2_aukyw"]
 [ext_resource type="Script" uid="uid://dcgptqj1nf27w" path="res://assets/scripts/character_body_2d.gd" id="2_eva0x"]
+=======
+[ext_resource type="Texture2D" uid="uid://c63037ueltpa5" path="res://assets/textures/tileset/base.png" id="1_v7olq"]
+[ext_resource type="Texture2D" uid="uid://dttrkl0gemfnr" path="res://assets/textures/tileset/coal_ore.png" id="2_aukyw"]
+>>>>>>> Stashed changes
 [ext_resource type="Shader" uid="uid://b828arc5hi5mb" path="res://assets/shaders/base.gdshader" id="2_p28tk"]
-[ext_resource type="Texture2D" uid="uid://1sqxl0yt1bss" path="res://assets/textures/hugh.png" id="4_aukyw"]
+[ext_resource type="PackedScene" uid="uid://te3op2bhuipr" path="res://assets/scenes/character.tscn" id="4_ulxho"]
 [ext_resource type="Texture2D" uid="uid://cmwef1tsee14p" path="res://assets/textures/cursor.png" id="5_5dgpp"]
 [ext_resource type="Shader" uid="uid://cuew0tv3265f8" path="res://assets/shaders/dither.gdshader" id="7_scywu"]
-[ext_resource type="Texture2D" uid="uid://3047r6hjv1he" path="res://assets/textures/palette/otterisk-96-1x.png" id="9_scywu"]
+[ext_resource type="Texture2D" uid="uid://fbscy3nvgjp" path="res://assets/textures/palette/allstars-1x.png" id="8_ulxho"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_p21xv"]
 polygon = PackedVector2Array(-1, -1, 4, -1, 4, 4, -1, 4)
@@ -596,24 +601,12 @@ custom_data_layer_0/type = 1
 sources/1 = SubResource("TileSetAtlasSource_scywu")
 sources/2 = SubResource("TileSetAtlasSource_2lg5y")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4jq0"]
-size = Vector2(7, 7)
-
-[sub_resource type="Gradient" id="Gradient_aukyw"]
-offsets = PackedFloat32Array(0, 0.7013575)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_5dgpp"]
-gradient = SubResource("Gradient_aukyw")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2lg5y"]
 shader = ExtResource("7_scywu")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_scywu"]
 shader = ExtResource("2_p28tk")
-shader_parameter/palette = ExtResource("9_scywu")
+shader_parameter/palette = ExtResource("8_ulxho")
 
 [node name="Base" type="Node2D" unique_id=210675415]
 texture_filter = 1
@@ -634,25 +627,18 @@ visible = false
 tile_map_data = PackedByteArray("AAAMABcAAgAAAAAAAAATABgAAgAAAAAAAAAbABcAAgAAAAAAAAAlABgAAgAAAAAAAAAjABcAAgAAAAAAAAA=")
 tile_set = SubResource("TileSet_eva0x")
 
+<<<<<<< Updated upstream
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1477754582]
 unique_name_in_owner = true
 position = Vector2(18, 176)
 collision_mask = 3
 script = ExtResource("2_eva0x")
+=======
+[node name="Character" parent="." unique_id=1208808972 instance=ExtResource("4_ulxho")]
+>>>>>>> Stashed changes
 
-[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1831329161]
-texture = ExtResource("4_aukyw")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=600083001]
-position = Vector2(0.5, 0.5)
-shape = SubResource("RectangleShape2D_h4jq0")
-
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1201695648]
-
-[node name="PointLight2D" type="PointLight2D" parent="CharacterBody2D" unique_id=1793434988]
-blend_mode = 2
-shadow_enabled = true
-texture = SubResource("GradientTexture2D_5dgpp")
+[node name="Camera2D" type="Camera2D" parent="Character" unique_id=1421257785]
+limit_bottom = 200
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=231677694]
 visible = false
