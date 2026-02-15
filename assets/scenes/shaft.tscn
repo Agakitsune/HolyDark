@@ -1,16 +1,36 @@
 [gd_scene format=3 uid="uid://0skdv2qngn8c"]
 
 [ext_resource type="Script" uid="uid://b7nh8mrra2x6t" path="res://assets/scripts/shaft.gd" id="1_pnasa"]
-[ext_resource type="Texture2D" uid="uid://dcq8qefyre327" path="res://assets/textures/template_shaft.png" id="1_rheah"]
+[ext_resource type="Texture2D" uid="uid://cdcihlaqd8126" path="res://assets/textures/spritesheet/shaft.png" id="2_siigr"]
+[ext_resource type="Texture2D" uid="uid://b0j1ppe26pf47" path="res://assets/textures/shaft_door.png" id="3_f1tb8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oo3cd"]
+atlas = ExtResource("2_siigr")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouyiv"]
+atlas = ExtResource("2_siigr")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_53dtr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oo3cd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ouyiv")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pnasa"]
 size = Vector2(48, 8)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_siigr"]
-size = Vector2(8, 8)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rheah"]
-size = Vector2(8, 16)
+size = Vector2(8, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oo3cd"]
 size = Vector2(48, 24)
@@ -24,9 +44,12 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_pnasa")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=727346539]
-position = Vector2(0, -24)
-texture = ExtResource("1_rheah")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1743522236]
+z_index = 1
+position = Vector2(0, -16)
+sprite_frames = SubResource("SpriteFrames_53dtr")
+animation = &"run"
+frame_progress = 0.97379893
 
 [node name="Static" type="CollisionShape2D" parent="." unique_id=1340624677]
 position = Vector2(0, 4)
@@ -36,25 +59,27 @@ shape = SubResource("RectangleShape2D_pnasa")
 position = Vector2(0, -28)
 shape = SubResource("RectangleShape2D_pnasa")
 
-[node name="Static3" type="CollisionShape2D" parent="." unique_id=663698160]
-position = Vector2(20, -20)
-shape = SubResource("RectangleShape2D_siigr")
-
-[node name="Static4" type="CollisionShape2D" parent="." unique_id=1851304377]
-position = Vector2(-20, -20)
-shape = SubResource("RectangleShape2D_siigr")
-
 [node name="LDoor" type="CollisionShape2D" parent="." unique_id=732937203]
 unique_name_in_owner = true
-position = Vector2(-20, -8)
+position = Vector2(-20, -12)
 shape = SubResource("RectangleShape2D_rheah")
 debug_color = Color(0.99999994, 0.0048904694, 0.085174225, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="LDoor" unique_id=289334162]
+z_index = -1
+position = Vector2(-1, 0)
+texture = ExtResource("3_f1tb8")
 
 [node name="RDoor" type="CollisionShape2D" parent="." unique_id=99524409]
 unique_name_in_owner = true
-position = Vector2(20, -8)
+position = Vector2(20, -12)
 shape = SubResource("RectangleShape2D_rheah")
 debug_color = Color(0.99999994, 0.0048904694, 0.085174225, 0.41960785)
+
+[node name="Sprite2D2" type="Sprite2D" parent="RDoor" unique_id=691790776]
+z_index = -1
+position = Vector2(1, 0)
+texture = ExtResource("3_f1tb8")
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=1367641275]
 collision_layer = 0
@@ -71,6 +96,9 @@ collision_layer = 0
 position = Vector2(0, -12)
 shape = SubResource("RectangleShape2D_f1tb8")
 debug_color = Color(0.6944045, 0.28365707, 1, 0.41960785)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=2044128442]
+position = Vector2(0, -28)
 
 [connection signal="body_exited" from="Area2D2" to="." method="_on_area_2d_2_body_exited"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

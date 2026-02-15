@@ -1,4 +1,5 @@
 extends AnimatableBody2D
+class_name  Shaft
 
 enum OpenAt {
 	Left,
@@ -8,6 +9,7 @@ enum OpenAt {
 
 @onready var l_door: CollisionShape2D = %LDoor
 @onready var r_door: CollisionShape2D = %RDoor
+@onready var marker: Marker2D = $Marker2D
 
 @export var path: Path2D
 
@@ -38,6 +40,11 @@ func _ready() -> void:
 	_max = _follow.progress
 	_follow.progress_ratio = 0.0
 	
+	print(global_position)
+	print(_follow.global_position)
+	
+	#global_position = _follow.global_position
+	
 	match open_at_begin:
 		OpenAt.Left:
 			open_left()
@@ -57,7 +64,7 @@ func _process(delta: float) -> void:
 
 func _animate(delta: float):
 	_door_speed = move_toward(_door_speed, 20.0, delta * 4)
-	var dest := -24 if _open else -8
+	var dest := -28 if _open else -12
 	
 	var _all := true
 	

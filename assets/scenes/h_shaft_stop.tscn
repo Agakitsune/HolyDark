@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dxvgklnsimd81"]
+
+[ext_resource type="Script" uid="uid://dm1c8yjovroac" path="res://assets/scripts/shaft_stop.gd" id="1_8yqy3"]
+[ext_resource type="Texture2D" uid="uid://k1gli0n54o6d" path="res://assets/textures/horizontal_shaft_stop.png" id="2_ptc6q"]
+
+[node name="HShaftStop" type="Node2D" unique_id=474623827]
+texture_filter = 1
+script = ExtResource("1_8yqy3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1904982662]
+texture = ExtResource("2_ptc6q")
+offset = Vector2(-8, -16)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=43133026]
+position = Vector2(4, -28)
+
+[node name="Line2D" type="Line2D" parent="Marker2D" unique_id=1641127989]
+z_index = -1
+position = Vector2(0, -4)
+points = PackedVector2Array(0, 0)
+width = 1.0
+default_color = Color(0, 0, 0, 1)
