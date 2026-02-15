@@ -1,14 +1,16 @@
 [gd_scene format=4 uid="uid://w8msh4ydwnk7"]
 
 [ext_resource type="Script" uid="uid://wycrslj2s1m6" path="res://assets/scripts/base.gd" id="1_p21xv"]
-[ext_resource type="Texture2D" uid="uid://c63037ueltpa5" path="res://assets/textures/tileset/base.png" id="1_v7olq"]
-[ext_resource type="Texture2D" uid="uid://dttrkl0gemfnr" path="res://assets/textures/tileset/coal_ore.png" id="2_aukyw"]
-[ext_resource type="Script" uid="uid://dcgptqj1nf27w" path="res://assets/scripts/character_body_2d.gd" id="2_eva0x"]
-[ext_resource type="Shader" uid="uid://b828arc5hi5mb" path="res://assets/shaders/base.gdshader" id="2_p28tk"]
+[ext_resource type="Texture2D" uid="uid://1fiva3pmxin2" path="res://assets/textures/tileset/base.png" id="1_v7olq"]
+[ext_resource type="Texture2D" uid="uid://6nya8agy5mtk" path="res://assets/textures/tileset/coal_ore.png" id="2_aukyw"]
+[ext_resource type="Script" path="res://assets/scripts/character_body_2d.gd" id="2_eva0x"]
+[ext_resource type="Shader" path="res://assets/shaders/base.gdshader" id="2_p28tk"]
 [ext_resource type="Texture2D" uid="uid://1sqxl0yt1bss" path="res://assets/textures/hugh.png" id="4_aukyw"]
 [ext_resource type="Texture2D" uid="uid://cmwef1tsee14p" path="res://assets/textures/cursor.png" id="5_5dgpp"]
-[ext_resource type="Shader" uid="uid://cuew0tv3265f8" path="res://assets/shaders/dither.gdshader" id="7_scywu"]
+[ext_resource type="Shader" path="res://assets/shaders/dither.gdshader" id="7_scywu"]
 [ext_resource type="Texture2D" uid="uid://3047r6hjv1he" path="res://assets/textures/palette/otterisk-96-1x.png" id="9_scywu"]
+[ext_resource type="PackedScene" uid="uid://bkcjfkj1wie1p" path="res://assets/scenes/repair_interface.tscn" id="10_2lg5y"]
+[ext_resource type="PackedScene" uid="uid://cfh4js0wm11q5" path="res://assets/scenes/action_key.tscn" id="11_w2t3x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p21xv"]
 texture = ExtResource("1_v7olq")
@@ -687,3 +689,13 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[node name="CanvasLayer3" type="CanvasLayer" parent="." unique_id=1390511134]
+visible = false
+
+[node name="RepairInterface" parent="CanvasLayer3" unique_id=1034642977 instance=ExtResource("10_2lg5y")]
+
+[node name="CanvasLayer4" type="CanvasLayer" parent="." unique_id=750347904]
+visible = false
+
+[node name="ActionKey" parent="CanvasLayer4" unique_id=1614819690 instance=ExtResource("11_w2t3x")]

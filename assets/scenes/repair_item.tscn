@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bnyl84gahwk82"]
+
+[ext_resource type="Script" uid="uid://rrwka7o643qj" path="res://assets/scripts/repair_item.gd" id="1_rycji"]
+[ext_resource type="FontFile" uid="uid://52r87seca7ct" path="res://assets/textures/Kenney Mini.ttf" id="2_c1pte"]
+
+[node name="RepairItem" type="Control" unique_id=1289159107]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rycji")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2071691159]
+layout_mode = 1
+offset_left = -8.0
+offset_right = 8.0
+offset_bottom = 16.0
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=1072047125]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 17.0
+offset_bottom = 17.0
+theme_override_fonts/font = ExtResource("2_c1pte")
+theme_override_font_sizes/font_size = 8

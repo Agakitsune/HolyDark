@@ -3,6 +3,15 @@ extends Node2D
 @onready var cursor: Sprite2D = %Cursor
 @onready var tile_map_layer: TileMapLayer = %TileMapLayer
 @onready var character_body_2d: CharacterBody2D = %CharacterBody2D
+@onready var repair_interface: Control = $CanvasLayer3/RepairInterface
+@onready var action_key: Control = $CanvasLayer4/ActionKey
+
+var item_list = {
+	"Coal" : {
+		"sprite_path": "res://assets/textures/Invicon_Charcoal.png",
+		"quantity": 12,
+	}
+}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
