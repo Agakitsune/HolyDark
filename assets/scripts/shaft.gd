@@ -40,19 +40,13 @@ func _ready() -> void:
 	_max = _follow.progress
 	_follow.progress_ratio = 0.0
 	
-	print(global_position)
-	print(_follow.global_position)
-	
-	#global_position = _follow.global_position
-	
 	match open_at_begin:
 		OpenAt.Left:
 			open_left()
 		OpenAt.Right:
 			open_right()
 		OpenAt.Both:
-			open_left()
-			open_right()
+			open_both()
 
 
 func _process(delta: float) -> void:

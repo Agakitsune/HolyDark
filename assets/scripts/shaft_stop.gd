@@ -9,6 +9,7 @@ const SHAFT := preload("res://assets/scenes/shaft.tscn")
 	set(v):
 		flip = v
 		scale.x = -1.0 if v else 1.0
+@export var opening: Shaft.OpenAt = Shaft.OpenAt.Both
 
 @onready var marker: Marker2D = $Marker2D
 @onready var line_2d: Line2D = $Marker2D/Line2D
@@ -33,7 +34,8 @@ func _ready() -> void:
 	path.curve.add_point(global_position + Vector2(32.0, 0.0))
 	path.curve.add_point(destination.global_position - Vector2(32.0, 0.0))
 	
-	await destination.ready
+	if not destination.is_node_ready():
+		await destination.ready
 	
 	marker.look_at(destination.marker.global_position)
 	destination.marker.look_at(marker.global_position)
@@ -44,9 +46,11 @@ func _ready() -> void:
 	destination.line_2d.add_point(Vector2(cable, 0.0))
 	#destination.line_2d.add_point(Vector2(0.0, 0.0))
 	
-	
 	instance = SHAFT.instantiate()
 	instance.path = path
+	
+	instance.open_at_begin = opening
+	instance.open_at_end = destination.opening
 	
 	get_parent().add_child.call_deferred(path)
 	get_parent().add_child.call_deferred(instance)
