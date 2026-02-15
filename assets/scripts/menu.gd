@@ -14,11 +14,14 @@ const MAP_WIDTH = 384
 @onready var ui: Node2D = $UI
 @onready var check_box: CheckBox = $UI/Control/CheckBox
 @onready var volume_slider: HSlider = $UI/Control/VolumeSlider
+@onready var hero: AnimatedSprite2D = $SubViewportContainer/SubViewport/Hero
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 func _ready() -> void:
 	tutorial_screens.play("default")
 	volume_slider.value = Globals.volume
 	check_box.button_pressed = (DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN)
+	hero.play("default")
 
 func _process(delta: float) -> void:
 	if not music.playing:
@@ -113,3 +116,8 @@ func _on_settings_button_button_down() -> void:
 
 func _on_exit_button_button_down() -> void:
 	beep.play()
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "TITLE":
+		animation_player.play("LIGHT")
