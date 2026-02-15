@@ -152,7 +152,7 @@ polygon = PackedVector2Array(1, 4, 1, 1, 4, 1, 4, -1, -4, -1, -4, 4)
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ikemi"]
 polygon = PackedVector2Array(-1, 4, -1, 1, -4, 1, -4, -4, 1, -4, 1, 4)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h4jq0"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_scywu"]
 texture = ExtResource("1_v7olq")
 texture_region_size = Vector2i(8, 8)
 1:0/0 = 0
@@ -578,7 +578,7 @@ texture_region_size = Vector2i(8, 8)
 7:5/0/terrains_peering_bit/top_left_corner = 0
 7:5/0/terrains_peering_bit/top_side = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5dgpp"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2lg5y"]
 texture = ExtResource("2_aukyw")
 texture_region_size = Vector2i(8, 8)
 0:0/0 = 0
@@ -593,8 +593,8 @@ terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.8603823, 0.69950897, 0.6061834, 1)
 custom_data_layer_0/name = "Sheesh"
 custom_data_layer_0/type = 1
-sources/1 = SubResource("TileSetAtlasSource_h4jq0")
-sources/2 = SubResource("TileSetAtlasSource_5dgpp")
+sources/1 = SubResource("TileSetAtlasSource_scywu")
+sources/2 = SubResource("TileSetAtlasSource_2lg5y")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h4jq0"]
 size = Vector2(7, 7)

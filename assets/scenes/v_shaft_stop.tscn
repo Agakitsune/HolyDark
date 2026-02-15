@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dnashgqcr5fr5"]
+
+[ext_resource type="Script" uid="uid://b1qucv3elfrv4" path="res://assets/scripts/v_shaft_stop.gd" id="1_ex8i3"]
+[ext_resource type="Texture2D" uid="uid://6pxm7tmwwong" path="res://assets/textures/vertical_shaft_stop_top.png" id="2_ex8i3"]
+
+[node name="VShaftStop" type="Node2D" unique_id=1861581588]
+texture_filter = 1
+script = ExtResource("1_ex8i3")
+top = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=302939935]
+z_index = 2
+texture = ExtResource("2_ex8i3")
+offset = Vector2(0, -20)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=189751019]
+position = Vector2(0, -36)
+
+[node name="Line2D" type="Line2D" parent="Marker2D" unique_id=1805838529]
+z_index = -1
+position = Vector2(4, 0)
+points = PackedVector2Array(0, 0)
+width = 1.0
+default_color = Color(0, 0, 0, 1)
+
+[node name="Line2D2" type="Line2D" parent="Marker2D" unique_id=1128114101]
+position = Vector2(-4, 0)
+points = PackedVector2Array(0, 0)
+width = 1.0
+default_color = Color(0, 0, 0, 1)
