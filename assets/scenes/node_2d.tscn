@@ -61,8 +61,8 @@ texture_scale = 50.0
 curve = SubResource("Curve2D_epypp")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=363237937]
-position = Vector2(110, 43.372467)
-progress = 306.62753
+position = Vector2(80, 43.92243)
+progress = 63.92243
 rotates = false
 cubic_interp = false
 
@@ -92,6 +92,7 @@ texture = ExtResource("4_rctjy")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="BlockSpriteSmoothStone" unique_id=1921637041]
 occluder = SubResource("OccluderPolygon2D_q6r6c")
+sdf_collision = false
 
 [node name="BlockSpriteSmoothStone2" type="Sprite2D" parent="." unique_id=1391151046]
 position = Vector2(54, 62)

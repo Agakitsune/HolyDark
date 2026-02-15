@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bxlv50rcav4js"]
+
+[ext_resource type="TileSet" uid="uid://bd5qrjef05vd0" path="res://assets/tilesets/template.tres" id="1_nhqep"]
+
+[node name="Node2D" type="Node2D" unique_id=966671714]
+texture_filter = 1
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=568973643]
+tile_set = ExtResource("1_nhqep")
