@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dg8shvq8qbvn2"]
+
+[ext_resource type="Script" uid="uid://yuf7k7m3g1jh" path="res://assets/scripts/ressource_manager.gd" id="1_bqs3o"]
+
+[node name="RessourcePanel" type="Control" unique_id=1842535547]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bqs3o")
+
+[node name="ItemContainer" type="VBoxContainer" parent="." unique_id=1560494065]
+layout_mode = 0
+offset_right = 69.0
+offset_bottom = 29.0
