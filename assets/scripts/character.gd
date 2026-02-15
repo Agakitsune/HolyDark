@@ -191,6 +191,7 @@ func jump(input: Vector2):
 	
 	velocity.x += input.x
 	velocity.y = JumpSpeed
+	velocity += get_platform_velocity()
 	
 	jump_speed = velocity.y
 	
