@@ -659,6 +659,7 @@ shadow_enabled = true
 texture = SubResource("GradientTexture2D_5dgpp")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=231677694]
+visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="Cursor" type="Sprite2D" parent="." unique_id=1376304087]
