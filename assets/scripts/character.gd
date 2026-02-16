@@ -17,8 +17,8 @@ const JumpSpeed := -105;
 const JumpHBoost := 40;
 const VarJumpTime := .2;
 
-const LightGradientDuck := 0.3
-const LightGradient := 0.5
+const LightGradientDuck := 0.15
+const LightGradient := 0.25
 
 @onready var sprite_2d: AnimatedSprite2D = $Sprite2D
 @onready var point_light_2d: PointLight2D = $PointLight2D
@@ -33,7 +33,7 @@ var jump_fast := false
 
 var max_fall := MaxFall
 
-var light_gradient := 0.5
+var light_gradient := LightGradient
 
 func _input(event: InputEvent) -> void:
 	if event.is_action("mine"):

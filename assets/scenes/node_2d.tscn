@@ -31,6 +31,7 @@ point_count = 5
 size = Vector2(160, 20)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_q6r6c"]
+cull_mode = 1
 polygon = PackedVector2Array(-6, -6, -6, 6, 6, 6, 6, -6)
 
 [node name="Node2D" type="Node2D" unique_id=1059785155]
@@ -43,7 +44,7 @@ position = Vector2(80, 80)
 texture = ExtResource("3_w2ban")
 
 [node name="PointLight2D3" type="PointLight2D" parent="." unique_id=947446555]
-position = Vector2(100, 32)
+position = Vector2(101, 44)
 rotation = 3.1415925
 shadow_enabled = true
 texture = SubResource("GradientTexture2D_epypp")
@@ -60,8 +61,8 @@ texture_scale = 50.0
 curve = SubResource("Curve2D_epypp")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=363237937]
-position = Vector2(110, 140.87256)
-progress = 209.12744
+position = Vector2(80, 26.121536)
+progress = 46.121536
 rotates = false
 cubic_interp = false
 
@@ -90,6 +91,7 @@ position = Vector2(92, 40)
 texture = ExtResource("4_rctjy")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="BlockSpriteSmoothStone" unique_id=1921637041]
+position = Vector2(19, 0)
 occluder = SubResource("OccluderPolygon2D_q6r6c")
 sdf_collision = false
 
@@ -101,8 +103,9 @@ texture = ExtResource("4_rctjy")
 occluder = SubResource("OccluderPolygon2D_q6r6c")
 
 [node name="BlockSpriteSmoothStone3" type="Sprite2D" parent="." unique_id=290744326]
-position = Vector2(96, 70)
+position = Vector2(92, 52)
 texture = ExtResource("4_rctjy")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="BlockSpriteSmoothStone3" unique_id=426188749]
+position = Vector2(19, 0)
 occluder = SubResource("OccluderPolygon2D_q6r6c")
