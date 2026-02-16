@@ -35,13 +35,18 @@ var max_fall := MaxFall
 
 var light_gradient := LightGradient
 
+signal mined(coord: Vector2i)
+
 func _input(event: InputEvent) -> void:
 	if event.is_action("mine"):
 		var mouse := get_global_mouse_position()
-		var dist := global_position.distance_squared_to(mouse)
-		if dist > 144.0:
+		var dist := global_position.distance_to(mouse)
+	
+		if dist > 30.0:
 			return
-		var coord := Vector2i(mouse) / 8
+		var coord := Vector2i(floor(mouse / 8))
+		
+		mined.emit(coord)
 		
 		#if (tile_map_layer_2.get_cell_tile_data(coord)):
 			#tile_map_layer_2.set_cell(coord)
