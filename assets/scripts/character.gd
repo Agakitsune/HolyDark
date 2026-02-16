@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name Player
 
 const MaxFall := 160.0;
 const Gravity := 900.0;
@@ -35,7 +36,14 @@ var max_fall := MaxFall
 
 var light_gradient := LightGradient
 
+var redstone := 0
+var gold := 0
+var emerald := 0
+var obsidian := 0
+
 signal mined(coord: Vector2i)
+signal interact(body: Player)
+signal updated()
 
 func _input(event: InputEvent) -> void:
 	if event.is_action("mine"):
@@ -48,13 +56,12 @@ func _input(event: InputEvent) -> void:
 		
 		mined.emit(coord)
 		
-		#if (tile_map_layer_2.get_cell_tile_data(coord)):
-			#tile_map_layer_2.set_cell(coord)
-			##tile_map_layer_2.set_cells_terrain_connect([coord], 0, 0);
-			#tile_map_layer.set_cell(coord)
-			#tile_map_layer.set_cells_terrain_connect([coord], 0, -1);
-		
 		return
+	
+	if event.is_action("interact"):
+		if event.is_pressed():
+			interact.emit(self)
+			return
 	
 	#if event.is_action("throw"):
 		#if event.is_pressed():
