@@ -9,6 +9,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m52fj"]
 size = Vector2(32, 32)
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_m52fj"]
+light_mode = 1
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6plym"]
 bg_color = Color(0, 0, 0, 1)
 border_width_left = 1
@@ -49,12 +52,13 @@ shape = SubResource("RectangleShape2D_m52fj")
 [node name="Control" type="Control" parent="." unique_id=1368983180]
 unique_name_in_owner = true
 visible = false
+material = SubResource("CanvasItemMaterial_m52fj")
 layout_mode = 3
 anchors_preset = 0
 offset_left = -36.0
-offset_top = -81.0
+offset_top = -62.0
 offset_right = 4.0
-offset_bottom = -41.0
+offset_bottom = -22.0
 
 [node name="Panel" type="PanelContainer" parent="Control" unique_id=1737040555]
 layout_mode = 0

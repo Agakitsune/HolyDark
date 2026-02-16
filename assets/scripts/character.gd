@@ -19,7 +19,7 @@ const JumpHBoost := 40;
 const VarJumpTime := .2;
 
 const LightGradientDuck := 0.15
-const LightGradient := 0.25
+const LightGradient := 0.45
 
 @onready var sprite_2d: AnimatedSprite2D = $Sprite2D
 @onready var point_light_2d: PointLight2D = $PointLight2D

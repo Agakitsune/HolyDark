@@ -1,27 +1,27 @@
 [gd_scene format=4 uid="uid://tdgbxg2c5s8s"]
 
-[ext_resource type="Texture2D" uid="uid://1fiva3pmxin2" path="res://assets/textures/tileset/base.png" id="1_8aat6"]
-[ext_resource type="Script" uid="uid://drs7ga6a0qwsn" path="res://assets/scripts/menu.gd" id="1_ugn2o"]
-[ext_resource type="Texture2D" uid="uid://6nya8agy5mtk" path="res://assets/textures/tileset/coal_ore.png" id="2_ugn2o"]
+[ext_resource type="Texture2D" uid="uid://c63037ueltpa5" path="res://assets/textures/tileset/base.png" id="1_8aat6"]
+[ext_resource type="Script" path="res://assets/scripts/menu.gd" id="1_ugn2o"]
+[ext_resource type="Texture2D" uid="uid://dttrkl0gemfnr" path="res://assets/textures/tileset/coal_ore.png" id="2_ugn2o"]
 [ext_resource type="Shader" uid="uid://cuew0tv3265f8" path="res://assets/shaders/dither.gdshader" id="4_4jp7k"]
-[ext_resource type="Texture2D" uid="uid://cm4djydonpas8" path="res://assets/textures/logo_left.png" id="4_l0v2w"]
+[ext_resource type="Texture2D" uid="uid://deel3ml8qmp8r" path="res://assets/textures/logo_left.png" id="4_l0v2w"]
 [ext_resource type="AudioStream" uid="uid://cuqlk5h56o0x3" path="res://assets/musics/Juhani Junkala [Retro Game Music Pack] Ending.wav" id="4_xuqax"]
-[ext_resource type="Texture2D" uid="uid://b0uncxp487acd" path="res://assets/textures/logo_right.png" id="5_0wlwb"]
+[ext_resource type="Texture2D" uid="uid://bu2iskjjeimsr" path="res://assets/textures/logo_right.png" id="5_0wlwb"]
 [ext_resource type="Shader" uid="uid://b828arc5hi5mb" path="res://assets/shaders/base.gdshader" id="5_nf3ne"]
-[ext_resource type="Texture2D" uid="uid://cnijek4kkkd5i" path="res://assets/textures/tutorial_screen_1.png" id="6_c4qlh"]
+[ext_resource type="Texture2D" uid="uid://dsiv5sdusf0fh" path="res://assets/textures/tutorial_screen_1.png" id="6_c4qlh"]
 [ext_resource type="Texture2D" uid="uid://3047r6hjv1he" path="res://assets/textures/palette/otterisk-96-1x.png" id="6_pw4oi"]
 [ext_resource type="Texture2D" uid="uid://cw3nvxpqm1s48" path="res://assets/textures/buttons/controls_base.png" id="7_4jp7k"]
-[ext_resource type="Texture2D" uid="uid://6mkbkw4shlxj" path="res://assets/textures/tutorial_screen_2.png" id="7_ujvk5"]
+[ext_resource type="Texture2D" uid="uid://u8teoxlox7cm" path="res://assets/textures/tutorial_screen_2.png" id="7_ujvk5"]
 [ext_resource type="Texture2D" uid="uid://dsxiiptwiiyuc" path="res://assets/textures/hero_menu_run.png" id="7_yhxa6"]
 [ext_resource type="Texture2D" uid="uid://dt0g8j20dky26" path="res://assets/textures/buttons/controls_selected.png" id="8_nf3ne"]
-[ext_resource type="Texture2D" uid="uid://ckscbnsfxmqf8" path="res://assets/textures/ui_back.png" id="9_ia1et"]
+[ext_resource type="Texture2D" uid="uid://btonkn4vnhn46" path="res://assets/textures/ui_back.png" id="9_ia1et"]
 [ext_resource type="Texture2D" uid="uid://bpf60806wkm48" path="res://assets/textures/buttons/start_base.png" id="9_iegxf"]
 [ext_resource type="Texture2D" uid="uid://duue4na3ohltf" path="res://assets/textures/buttons/back_base.png" id="9_pw4oi"]
 [ext_resource type="Texture2D" uid="uid://bwrr4k7yptlma" path="res://assets/textures/buttons/start_selected.png" id="10_qmvdg"]
 [ext_resource type="Texture2D" uid="uid://bjh4vcekiku3d" path="res://assets/textures/buttons/back_selected.png" id="10_u7y45"]
 [ext_resource type="Texture2D" uid="uid://crgybqw2e2lo0" path="res://assets/textures/buttons/settings_base.png" id="11_o8rbj"]
 [ext_resource type="Texture2D" uid="uid://c2qdwre5k3v5r" path="res://assets/textures/buttons/settings_selected.png" id="12_f4www"]
-[ext_resource type="Texture2D" uid="uid://bokqqyiiwf8wf" path="res://assets/textures/settings_screen.png" id="12_iw1dx"]
+[ext_resource type="Texture2D" uid="uid://ctn0k434uduep" path="res://assets/textures/settings_screen.png" id="12_iw1dx"]
 [ext_resource type="Texture2D" uid="uid://bxlciv34lwxsu" path="res://assets/textures/slider_tick.png" id="19_f4www"]
 [ext_resource type="Texture2D" uid="uid://lfj3rtdtrn5s" path="res://assets/textures/buttons/exit_base.png" id="21_3ydik"]
 [ext_resource type="Texture2D" uid="uid://op0sp1480myx" path="res://assets/textures/buttons/exit_selected.png" id="22_g34h7"]
@@ -943,7 +943,7 @@ offset_bottom = 40.0
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=325158560]
 disable_3d = true
 handle_input_locally = false
-size = Vector2i(160, 90)
+size = Vector2i(240, 135)
 render_target_update_mode = 4
 
 [node name="CanvasLayer" type="CanvasLayer" parent="SubViewportContainer/SubViewport" unique_id=780264351]
@@ -1049,30 +1049,30 @@ offset_bottom = 40.0
 [node name="ControlsButton" type="TextureButton" parent="UI/Control" unique_id=405951184]
 texture_filter = 1
 layout_mode = 0
-offset_left = 111.0
-offset_top = 59.0
-offset_right = 154.0
-offset_bottom = 72.0
+offset_left = 187.0
+offset_top = 100.0
+offset_right = 230.0
+offset_bottom = 113.0
 texture_normal = ExtResource("7_4jp7k")
 texture_pressed = ExtResource("8_nf3ne")
 
 [node name="StartButton" type="TextureButton" parent="UI/Control" unique_id=690158323]
 texture_filter = 1
 layout_mode = 0
-offset_left = 111.0
-offset_top = 44.0
-offset_right = 154.0
-offset_bottom = 57.0
+offset_left = 187.0
+offset_top = 85.0
+offset_right = 230.0
+offset_bottom = 98.0
 texture_normal = ExtResource("9_iegxf")
 texture_pressed = ExtResource("10_qmvdg")
 
 [node name="SettingsButton" type="TextureButton" parent="UI/Control" unique_id=855200331]
 texture_filter = 1
 layout_mode = 0
-offset_left = 111.0
-offset_top = 74.0
-offset_right = 154.0
-offset_bottom = 87.0
+offset_left = 187.0
+offset_top = 115.0
+offset_right = 230.0
+offset_bottom = 128.0
 texture_normal = ExtResource("11_o8rbj")
 texture_pressed = ExtResource("12_f4www")
 
@@ -1100,9 +1100,9 @@ texture_pressed = ExtResource("10_u7y45")
 texture_filter = 1
 layout_mode = 0
 offset_left = 5.0
-offset_top = 74.0
+offset_top = 115.0
 offset_right = 18.0
-offset_bottom = 87.0
+offset_bottom = 128.0
 texture_normal = ExtResource("21_3ydik")
 texture_pressed = ExtResource("22_g34h7")
 

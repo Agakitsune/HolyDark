@@ -76,7 +76,7 @@ func _animate(delta: float):
 
 
 func _move(delta: float):
-	_elevator_speed = move_toward(_elevator_speed, 20.0, delta * 5)
+	_elevator_speed = move_toward(_elevator_speed, 2.0, delta * 5)
 	
 	if _reverse:
 		if _follow.progress > 0.0:

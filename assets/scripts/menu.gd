@@ -92,7 +92,7 @@ func _on_settings_button_pressed() -> void:
 	second_tween.tween_property(ui, "position:y", -SCREEN_HEIGHT * 1.5, 1.0)
 
 func _on_start_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://assets/scenes/base.tscn")
+	get_tree().change_scene_to_file("res://assets/scenes/world.tscn")
 
 func _on_controls_button_button_down() -> void:
 	beep.play()

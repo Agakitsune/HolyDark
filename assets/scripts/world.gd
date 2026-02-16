@@ -58,3 +58,7 @@ func _on_character_updated() -> void:
 	ui.pick_gold(character.gold)
 	ui.pick_emerald(character.emerald)
 	ui.pick_obsidian(character.obsidian)
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	get_tree().quit()
