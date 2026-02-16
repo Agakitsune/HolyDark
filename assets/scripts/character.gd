@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name Player
 
 const MaxFall := 160.0;
 const Gravity := 900.0;
@@ -17,8 +18,8 @@ const JumpSpeed := -105;
 const JumpHBoost := 40;
 const VarJumpTime := .2;
 
-const LightGradientDuck := 0.3
-const LightGradient := 0.5
+const LightGradientDuck := 0.15
+const LightGradient := 0.45
 
 @onready var sprite_2d: AnimatedSprite2D = $Sprite2D
 @onready var point_light_2d: PointLight2D = $PointLight2D
@@ -33,23 +34,34 @@ var jump_fast := false
 
 var max_fall := MaxFall
 
-var light_gradient := 0.5
+var light_gradient := LightGradient
+
+var redstone := 0
+var gold := 0
+var emerald := 0
+var obsidian := 0
+
+signal mined(coord: Vector2i)
+signal interact(body: Player)
+signal updated()
 
 func _input(event: InputEvent) -> void:
 	if event.is_action("mine"):
 		var mouse := get_global_mouse_position()
-		var dist := global_position.distance_squared_to(mouse)
-		if dist > 144.0:
+		var dist := global_position.distance_to(mouse)
+	
+		if dist > 50.0:
 			return
-		var coord := Vector2i(mouse) / 8
+		var coord := Vector2i(floor(mouse / 8))
 		
-		#if (tile_map_layer_2.get_cell_tile_data(coord)):
-			#tile_map_layer_2.set_cell(coord)
-			##tile_map_layer_2.set_cells_terrain_connect([coord], 0, 0);
-			#tile_map_layer.set_cell(coord)
-			#tile_map_layer.set_cells_terrain_connect([coord], 0, -1);
+		mined.emit(coord)
 		
 		return
+	
+	if event.is_action("interact"):
+		if event.is_pressed():
+			interact.emit(self)
+			return
 	
 	#if event.is_action("throw"):
 		#if event.is_pressed():
