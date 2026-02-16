@@ -42,7 +42,7 @@ func _input(event: InputEvent) -> void:
 		var mouse := get_global_mouse_position()
 		var dist := global_position.distance_to(mouse)
 	
-		if dist > 30.0:
+		if dist > 50.0:
 			return
 		var coord := Vector2i(floor(mouse / 8))
 		

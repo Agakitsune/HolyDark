@@ -15,7 +15,7 @@ func _process(delta: float) -> void:
 	var mouse := get_global_mouse_position()
 	var dist := character.global_position.distance_to(mouse)
 	
-	if dist > 30.0:
+	if dist > 50.0:
 		cursor.hide()
 		return
 	

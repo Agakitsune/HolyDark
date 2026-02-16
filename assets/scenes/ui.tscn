@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://coqq23k02lp6k"]
+
+[ext_resource type="Script" uid="uid://6phhvxcgxcub" path="res://assets/scripts/ui.gd" id="1_21nk7"]
+[ext_resource type="Texture2D" uid="uid://dbxd6ho1h5m4i" path="res://assets/textures/resources.png" id="2_g18s6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybygq"]
+atlas = ExtResource("2_g18s6")
+region = Rect2(0, 0, 0, 16)
+
+[node name="UI" type="Control" unique_id=688230323]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_21nk7")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1843307487]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1493347552]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=655969373]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_ybygq")
+
+[node name="TextureRect2" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=716242702]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_ybygq")
+
+[node name="TextureRect3" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=1765014471]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_ybygq")
+
+[node name="TextureRect4" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=1636404338]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_ybygq")
