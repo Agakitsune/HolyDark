@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://dxvgklnsimd81"]
+
+[ext_resource type="Script" uid="uid://dm1c8yjovroac" path="res://assets/scripts/shaft_stop.gd" id="1_8yqy3"]
+[ext_resource type="Texture2D" uid="uid://k1gli0n54o6d" path="res://assets/textures/horizontal_shaft_stop.png" id="2_ptc6q"]
+[ext_resource type="PackedScene" uid="uid://djnkrsjk5jfx0" path="res://assets/scenes/current.tscn" id="3_m52fj"]
+[ext_resource type="Texture2D" uid="uid://oyvxs5q7qg70" path="res://assets/textures/input.png" id="4_su1ef"]
+[ext_resource type="FontFile" uid="uid://cwl564si515a5" path="res://assets/fonts/Kenney Mini Square.ttf" id="5_j0oaf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m52fj"]
+size = Vector2(32, 32)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_m52fj"]
+light_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6plym"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s38vg"]
+atlas = ExtResource("4_su1ef")
+region = Rect2(0, 0, 16, 16)
+
+[node name="HShaftStop" type="Node2D" unique_id=474623827]
+texture_filter = 1
+script = ExtResource("1_8yqy3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1904982662]
+texture = ExtResource("2_ptc6q")
+offset = Vector2(-8, -16)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=43133026]
+position = Vector2(4, -28)
+
+[node name="Line2D" type="Line2D" parent="Marker2D" unique_id=1641127989]
+z_index = -1
+position = Vector2(0, -4)
+points = PackedVector2Array(0, 0)
+width = 1.0
+default_color = Color(0, 0, 0, 1)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1307021789]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1787940840]
+position = Vector2(-8, -16)
+shape = SubResource("RectangleShape2D_m52fj")
+
+[node name="Control" type="Control" parent="." unique_id=1368983180]
+unique_name_in_owner = true
+visible = false
+material = SubResource("CanvasItemMaterial_m52fj")
+layout_mode = 3
+anchors_preset = 0
+offset_left = -36.0
+offset_top = -62.0
+offset_right = 4.0
+offset_bottom = -22.0
+
+[node name="Panel" type="PanelContainer" parent="Control" unique_id=1737040555]
+layout_mode = 0
+offset_right = 57.0
+offset_bottom = 46.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6plym")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/Panel" unique_id=304439157]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Panel/MarginContainer" unique_id=822720629]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="Control/Panel/MarginContainer/VBoxContainer" unique_id=200274200]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/Panel/MarginContainer/VBoxContainer/CenterContainer" unique_id=1361456523]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Current" parent="Control/Panel/MarginContainer/VBoxContainer/CenterContainer/TextureRect" unique_id=203719733 instance=ExtResource("3_m52fj")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 12.0
+offset_bottom = 10.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/Panel/MarginContainer/VBoxContainer" unique_id=583520198]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=218225918]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_s38vg")
+
+[node name="Label" type="Label" parent="Control/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1542925214]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_j0oaf")
+theme_override_font_sizes/font_size = 8
+text = "Repair"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

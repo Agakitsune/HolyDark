@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://coqq23k02lp6k"]
+
+[ext_resource type="Script" uid="uid://6phhvxcgxcub" path="res://assets/scripts/ui.gd" id="1_21nk7"]
+[ext_resource type="Texture2D" uid="uid://dbxd6ho1h5m4i" path="res://assets/textures/resources.png" id="2_g18s6"]
+[ext_resource type="Texture2D" uid="uid://cv8utyh4gyy36" path="res://assets/textures/heart.png" id="2_ybygq"]
+[ext_resource type="PackedScene" uid="uid://djnkrsjk5jfx0" path="res://assets/scenes/current.tscn" id="4_mqj78"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybygq"]
+atlas = ExtResource("2_g18s6")
+region = Rect2(0, 0, 0, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g18s6"]
+atlas = ExtResource("2_g18s6")
+region = Rect2(0, 16, 0, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqj78"]
+atlas = ExtResource("2_g18s6")
+region = Rect2(0, 32, 0, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_252mf"]
+atlas = ExtResource("2_g18s6")
+region = Rect2(0, 48, 0, 16)
+
+[node name="UI" type="Control" unique_id=688230323]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_21nk7")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1843307487]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer" unique_id=1501933540]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer2" unique_id=285140701]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Heart" type="TextureRect" parent="MarginContainer/VBoxContainer2/HBoxContainer" unique_id=764958188]
+layout_mode = 2
+texture = ExtResource("2_ybygq")
+
+[node name="Heart2" type="TextureRect" parent="MarginContainer/VBoxContainer2/HBoxContainer" unique_id=2140612567]
+layout_mode = 2
+texture = ExtResource("2_ybygq")
+
+[node name="Heart3" type="TextureRect" parent="MarginContainer/VBoxContainer2/HBoxContainer" unique_id=1552117883]
+layout_mode = 2
+texture = ExtResource("2_ybygq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer2" unique_id=1493347552]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Redstone" type="TextureRect" parent="MarginContainer/VBoxContainer2/VBoxContainer" unique_id=655969373]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_ybygq")
+
+[node name="Current" parent="MarginContainer/VBoxContainer2/VBoxContainer/Redstone" unique_id=203719733 instance=ExtResource("4_mqj78")]
+layout_mode = 1
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 12.0
+offset_bottom = 10.0
+
+[node name="Gold" type="TextureRect" parent="MarginContainer/VBoxContainer2/VBoxContainer" unique_id=716242702]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_g18s6")
+
+[node name="Current" parent="MarginContainer/VBoxContainer2/VBoxContainer/Gold" unique_id=1914900931 instance=ExtResource("4_mqj78")]
+layout_mode = 1
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 12.0
+offset_bottom = 10.0
+
+[node name="Emerald" type="TextureRect" parent="MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1765014471]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_mqj78")
+
+[node name="Current" parent="MarginContainer/VBoxContainer2/VBoxContainer/Emerald" unique_id=557025159 instance=ExtResource("4_mqj78")]
+layout_mode = 1
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 12.0
+offset_bottom = 10.0
+
+[node name="Obsidian" type="TextureRect" parent="MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1636404338]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_252mf")
+
+[node name="Current" parent="MarginContainer/VBoxContainer2/VBoxContainer/Obsidian" unique_id=685336390 instance=ExtResource("4_mqj78")]
+layout_mode = 1
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 12.0
+offset_bottom = 10.0
