@@ -110,7 +110,6 @@ metadata/_edit_use_anchors_ = true
 unique_name_in_owner = true
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1580950253]
-visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="Lantern" parent="." unique_id=1773503196 instance=ExtResource("6_bd1kc")]
